@@ -1,0 +1,46 @@
+{
+  "id": "scheduling",
+  "name": "Scheduling Module",
+  "version": "1.0.0",
+  "description": "Appointment scheduling module for service-based businesses",
+  "compatibility": {
+    "kernelVersion": ">=1.0.0",
+    "standalone": true
+  },
+  "entry": {
+    "frontend": "/pages/index.tsx",
+    "api": "/pages/api"
+  },
+  "database": {
+    "schema": "/prisma/schema.prisma",
+    "seed": "/prisma/seed.ts"
+  },
+  "navigation": {
+    "icon": "calendar",
+    "label": "Scheduling",
+    "position": 4,
+    "children": [
+      { "label": "Calendar", "path": "/", "icon": "calendar" },
+      { "label": "Appointments", "path": "/appointments", "icon": "clock" },
+      { "label": "Staff", "path": "/staff", "icon": "users" }
+    ]
+  },
+  "permissions": [
+    "scheduling.view",
+    "scheduling.create",
+    "scheduling.edit",
+    "scheduling.delete",
+    "scheduling.admin"
+  ],
+  "settings": [
+    "defaultDuration",
+    "businessHours",
+    "timeZone"
+  ],
+  "integrations": {
+    "crm": {
+      "models": ["Contact"],
+      "description": "Links appointments to CRM contacts"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum ActivityType {
+  NOTE
+  TASK
+  CALL
+  MEETING
+}
+
+// ============================================
+// COMPANIES
+// ============================================
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  website   String?
+  industry  String?
+  address   String?
+  notes     String?
+  tags      String[] @default([])
+
+  contacts   Contact[]
+  deals      Deal[]
+  activities Activity[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([industry])
+  @@map("companies")
+}
+
+// ============================================
+// CONTACTS
+// ============================================
+
+model Contact {
+  id         String   @id @default(uuid())
+  firstName  String
+  lastName   String
+  email      String?
+  phone      String?
+  title      String?
+  notes      String?
+  tags       String[] @default([])
+
+  companyId  String?
+  company    Company? @relation(fields: [companyId], references: [id])
+
+  deals      Deal[]
+  activities Activity[]
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([email])
+  @@index([companyId])
+  @@index([lastName, firstName])
+  @@map("contacts")
+}
+
+// ============================================
+// PIPELINE STAGES
+// ============================================
+
+model PipelineStage {
+  id       String   @id @default(uuid())
+  name     String
+  order    Int
+  isWon    Boolean  @default(false)
+  isLost   Boolean  @default(false)
+
+  deals    Deal[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+  @@map("pipeline_stages")
+}
+
+// ============================================
+// DEALS
+// ============================================
+
+model Deal {
+  id            String    @id @default(uuid())
+  title         String
+  value         Decimal   @default(0) @db.Decimal(15, 2)
+  expectedClose DateTime?
+  probability   Int?
+  description   String?
+
+  stageId       String
+  stage         PipelineStage @relation(fields: [stageId], references: [id])
+
+  companyId     String?
+  company       Company?  @relation(fields: [companyId], references: [id])
+
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+
+  ownerId       String?
+
+  activities    Activity[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([stageId])
+  @@index([companyId])
+  @@index([contactId])
+  @@index([expectedClose])
+  @@map("deals")
+}
+
+// ============================================
+// ACTIVITIES
+// ============================================
+
+model Activity {
+  id        String       @id @default(uuid())
+  type      ActivityType
+  content   String
+
+  dueDate   DateTime?
+  status    String?
+
+  contactId String?
+  contact   Contact?     @relation(fields: [contactId], references: [id])
+
+  companyId String?
+  company   Company?     @relation(fields: [companyId], references: [id])
+
+  dealId    String?
+  deal      Deal?        @relation(fields: [dealId], references: [id])
+
+  createdBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([contactId])
+  @@index([companyId])
+  @@index([dealId])
+  @@index([type])
+  @@index([dueDate])
+  @@map("activities")
+}

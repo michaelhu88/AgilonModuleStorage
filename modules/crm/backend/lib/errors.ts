@@ -1,0 +1,84 @@
+export class AppError extends Error {
+  public readonly statusCode: number;
+  public readonly code: string;
+  public readonly details?: Record<string, unknown>;
+
+  constructor(
+    message: string,
+    statusCode: number = 500,
+    code: string = 'INTERNAL_ERROR',
+    details?: Record<string, unknown>
+  ) {
+    super(message);
+    this.statusCode = statusCode;
+    this.code = code;
+    this.details = details;
+    this.name = 'AppError';
+  }
+}
+
+export class ValidationError extends AppError {
+  constructor(message: string, details?: Record<string, unknown>) {
+    super(message, 400, 'VALIDATION_ERROR', details);
+    this.name = 'ValidationError';
+  }
+}
+
+export class NotFoundError extends AppError {
+  constructor(resource: string, id?: string) {
+    const message = id ? `${resource} with ID ${id} not found` : `${resource} not found`;
+    super(message, 404, 'NOT_FOUND');
+    this.name = 'NotFoundError';
+  }
+}
+
+export class ConflictError extends AppError {
+  constructor(message: string, details?: Record<string, unknown>) {
+    super(message, 409, 'CONFLICT', details);
+    this.name = 'ConflictError';
+  }
+}
+
+export class InvalidStageTransitionError extends ValidationError {
+  constructor(currentStage: string, targetStage: string) {
+    super(
+      `Cannot move deal from ${currentStage} to ${targetStage}`,
+      { currentStage, targetStage }
+    );
+    this.name = 'InvalidStageTransitionError';
+  }
+}
+
+export function formatErrorResponse(error: unknown): {
+  success: false;
+  error: { code: string; message: string; details?: Record<string, unknown> };
+} {
+  if (error instanceof AppError) {
+    return {
+      success: false,
+      error: {
+        code: error.code,
+        message: error.message,
+        details: error.details,
+      },
+    };
+  }
+
+  if (error instanceof Error) {
+    return {
+      success: false,
+      error: {
+        code: 'INTERNAL_ERROR',
+        message: error.message,
+      },
+    };
+  }
+
+  return {
+    success: false,
+    error: {
+      code: 'UNKNOWN_ERROR',
+      message: 'An unknown error occurred',
+    },
+  };
+}

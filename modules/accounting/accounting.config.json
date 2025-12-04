@@ -1,0 +1,89 @@
+{
+  "id": "accounting",
+  "name": "Accounting Module",
+  "version": "1.0.0",
+  "description": "Double-entry accounting with invoicing, payments, and financial reports",
+  "author": "Agilon ERP",
+  "compatibility": {
+    "kernelVersion": ">=1.0.0",
+    "standalone": true
+  },
+  "entry": {
+    "frontend": "/frontend/pages/index.tsx",
+    "api": "/pages/api"
+  },
+  "database": {
+    "schema": "/prisma/schema.prisma",
+    "migrations": "/prisma/migrations",
+    "seed": "/prisma/seed.ts"
+  },
+  "navigation": {
+    "icon": "calculator",
+    "label": "Accounting",
+    "position": 2,
+    "children": [
+      { "path": "/", "label": "Dashboard" },
+      { "path": "/accounts", "label": "Chart of Accounts" },
+      { "path": "/transactions", "label": "Transactions" },
+      { "path": "/invoices", "label": "Invoices" },
+      { "path": "/payments", "label": "Payments" },
+      { "path": "/reports", "label": "Reports" }
+    ]
+  },
+  "permissions": [
+    { "id": "accounting.view", "label": "View Accounting Data" },
+    { "id": "accounting.create", "label": "Create Transactions/Invoices" },
+    { "id": "accounting.edit", "label": "Edit Records" },
+    { "id": "accounting.delete", "label": "Delete Records" },
+    { "id": "accounting.reports", "label": "View Reports" },
+    { "id": "accounting.admin", "label": "Accounting Admin" }
+  ],
+  "settings": [
+    {
+      "key": "currency",
+      "type": "string",
+      "default": "USD",
+      "label": "Default Currency"
+    },
+    {
+      "key": "taxRate",
+      "type": "number",
+      "default": 0,
+      "label": "Default Tax Rate (%)"
+    },
+    {
+      "key": "fiscalYearStart",
+      "type": "string",
+      "default": "01-01",
+      "label": "Fiscal Year Start (MM-DD)"
+    },
+    {
+      "key": "invoicePrefix",
+      "type": "string",
+      "default": "INV",
+      "label": "Invoice Number Prefix"
+    },
+    {
+      "key": "paymentPrefix",
+      "type": "string",
+      "default": "PMT",
+      "label": "Payment Number Prefix"
+    },
+    {
+      "key": "transactionPrefix",
+      "type": "string",
+      "default": "TXN",
+      "label": "Transaction Number Prefix"
+    }
+  ],
+  "exports": {
+    "services": {
+      "AccountService": "/backend/services/accountService.ts",
+      "TransactionService": "/backend/services/transactionService.ts",
+      "InvoiceService": "/backend/services/invoiceService.ts",
+      "PaymentService": "/backend/services/paymentService.ts",
+      "ReportService": "/backend/services/reportService.ts"
+    },
+    "types": "/frontend/types/index.ts"
+  }
+}

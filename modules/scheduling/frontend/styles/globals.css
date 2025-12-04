@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Background colors */
+  --color-background-primary: #0f172a;
+  --color-background-secondary: #1e293b;
+  --color-background-tertiary: #334155;
+
+  /* Foreground colors */
+  --color-foreground-primary: #f8fafc;
+  --color-foreground-secondary: #cbd5e1;
+  --color-foreground-muted: #64748b;
+
+  /* Accent colors */
+  --color-accent-primary: #3b82f6;
+  --color-accent-danger: #ef4444;
+  --color-accent-success: #22c55e;
+  --color-accent-warning: #f59e0b;
+}
+
+@layer base {
+  body {
+    @apply bg-background-primary text-foreground-primary antialiased;
+  }
+
+  * {
+    @apply border-background-tertiary;
+  }
+}
+
+@layer utilities {
+  .bg-background-primary {
+    background-color: var(--color-background-primary);
+  }
+  .bg-background-secondary {
+    background-color: var(--color-background-secondary);
+  }
+  .bg-background-tertiary {
+    background-color: var(--color-background-tertiary);
+  }
+
+  .text-foreground-primary {
+    color: var(--color-foreground-primary);
+  }
+  .text-foreground-secondary {
+    color: var(--color-foreground-secondary);
+  }
+  .text-foreground-muted {
+    color: var(--color-foreground-muted);
+  }
+
+  .bg-accent-primary {
+    background-color: var(--color-accent-primary);
+  }
+  .text-accent-primary {
+    color: var(--color-accent-primary);
+  }
+  .ring-accent-primary {
+    --tw-ring-color: var(--color-accent-primary);
+  }
+
+  .bg-accent-danger {
+    background-color: var(--color-accent-danger);
+  }
+  .text-accent-danger {
+    color: var(--color-accent-danger);
+  }
+
+  .bg-accent-success {
+    background-color: var(--color-accent-success);
+  }
+  .text-accent-success {
+    color: var(--color-accent-success);
+  }
+
+  .border-background-tertiary {
+    border-color: var(--color-background-tertiary);
+  }
+
+  .placeholder-foreground-muted::placeholder {
+    color: var(--color-foreground-muted);
+  }
+
+  .focus-visible\:ring-offset-background-primary:focus-visible {
+    --tw-ring-offset-color: var(--color-background-primary);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-background-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-foreground-muted);
+}

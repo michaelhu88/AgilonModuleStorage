@@ -1,0 +1,42 @@
+{
+  "id": "crm",
+  "name": "CRM Module",
+  "version": "1.0.0",
+  "description": "Customer Relationship Management module for Agilon",
+  "compatibility": {
+    "kernelVersion": ">=1.0.0",
+    "standalone": true
+  },
+  "entry": {
+    "frontend": "/frontend/pages/index.tsx",
+    "api": "/pages/api"
+  },
+  "database": {
+    "schema": "/prisma/schema.prisma",
+    "seed": "/prisma/seed.ts"
+  },
+  "navigation": {
+    "icon": "users",
+    "label": "CRM",
+    "position": 3,
+    "children": [
+      { "label": "Dashboard", "path": "/", "icon": "layout-dashboard" },
+      { "label": "Contacts", "path": "/contacts", "icon": "contact" },
+      { "label": "Companies", "path": "/companies", "icon": "building-2" },
+      { "label": "Deals", "path": "/deals", "icon": "handshake" },
+      { "label": "Activities", "path": "/activities", "icon": "activity" }
+    ]
+  },
+  "permissions": [
+    "crm.view",
+    "crm.create",
+    "crm.edit",
+    "crm.delete",
+    "crm.admin"
+  ],
+  "settings": [
+    "defaultCurrency",
+    "dealPrefix",
+    "activityPrefix"
+  ]
+}

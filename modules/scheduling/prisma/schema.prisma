@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// CRM REFERENCE MODEL (maps to existing CRM table)
+// Allows Scheduling to query contacts without owning the model
+// ============================================
+
+model Contact {
+  id         String   @id @default(uuid())
+  firstName  String
+  lastName   String
+  email      String?
+  phone      String?
+  title      String?
+  notes      String?
+  tags       String[] @default([])
+  companyId  String?
+
+  appointments Appointment[]
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([email])
+  @@index([companyId])
+  @@index([lastName, firstName])
+  @@map("contacts")
+}
+
+// ============================================
+// SCHEDULING MODELS
+// ============================================
+
+model Staff {
+  id           String        @id @default(uuid())
+  name         String
+  email        String?
+  phone        String?
+  role         String?
+  color        String?
+  isActive     Boolean       @default(true)
+
+  appointments Appointment[]
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([isActive])
+  @@index([name])
+  @@map("staff")
+}
+
+model Appointment {
+  id          String            @id @default(uuid())
+
+  customerId  String?
+  customer    Contact?          @relation(fields: [customerId], references: [id])
+
+  staffId     String?
+  staff       Staff?            @relation(fields: [staffId], references: [id])
+
+  startTime   DateTime
+  endTime     DateTime
+
+  title       String?
+  notes       String?
+  status      AppointmentStatus @default(SCHEDULED)
+
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([startTime])
+  @@index([endTime])
+  @@index([staffId])
+  @@index([customerId])
+  @@index([status])
+  @@map("appointments")
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
